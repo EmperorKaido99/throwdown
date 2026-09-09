@@ -5,6 +5,7 @@ import { PoseOverlay } from "./ui/PoseOverlay";
 import { DebugHud } from "./ui/DebugHud";
 import { PunchHarness } from "./ui/PunchHarness";
 import { PunchGuide } from "./ui/PunchGuide";
+import { NetTestHarness } from "./ui/NetTestHarness";
 import { DodgeIndicator } from "./ui/DodgeIndicator";
 import { MainMenu } from "./ui/shell/MainMenu";
 import { HowToPlay } from "./ui/shell/HowToPlay";
@@ -29,7 +30,7 @@ import "./ui/shell/shell.css";
  */
 function initialScreen(): Screen {
   const raw = new URLSearchParams(window.location.search).get("screen");
-  const known: Screen[] = ["menu", "train", "fight", "howto", "settings"];
+  const known: Screen[] = ["menu", "train", "fight", "howto", "settings", "nettest"];
   return (known as string[]).includes(raw ?? "") ? (raw as Screen) : "menu";
 }
 
@@ -145,6 +146,7 @@ export default function App() {
         />
       )}
       {screen === "howto" && <HowToPlay />}
+      {screen === "nettest" && <NetTestHarness />}
       {screen === "settings" && (
         <SettingsScreen
           settings={settings}

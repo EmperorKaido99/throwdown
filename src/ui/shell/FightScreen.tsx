@@ -14,7 +14,7 @@ export const ONLINE_READY = false;
 /** At least one fight mode is playable, so the menu no longer locks Fight. */
 export const FIGHT_READY = true;
 
-type GateState = "done" | "blocked" | "waiting";
+type GateState = "done" | "blocked" | "waiting" | "built";
 
 interface Gate {
   id: string;
@@ -48,10 +48,14 @@ const ONLINE_GATES: Gate[] = [
     id: "SB-008",
     milestone: "Milestone 4",
     title: "Signaling server and a WebRTC data channel",
-    state: "waiting",
+    state: "built",
     note:
-      "Room create/join and SDP/ICE relay only — no gameplay data passes " +
-      "through it. Needs its own host; static hosting cannot hold a socket open.",
+      "server/ (room create/join, SDP/ICE relay, no gameplay data) plus the " +
+      "client's net/ module are built and tested, and verified end-to-end with " +
+      "two real browser tabs — see /?screen=nettest. What's still missing is " +
+      "the actual done-when: two separate devices on the same LAN with a " +
+      "measured round-trip logged in the risk log, and somewhere to host the " +
+      "server past a laptop's own npm start.",
   },
   {
     id: "SB-009",
@@ -66,6 +70,7 @@ const STATE_LABEL: Record<GateState, string> = {
   done: "done",
   blocked: "blocked",
   waiting: "not started",
+  built: "built, unmeasured",
 };
 
 interface Props {

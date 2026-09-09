@@ -1,0 +1,23 @@
+{
+  "name": "throwdown-signaling-server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Room create/join and SDP/ICE relay for Throwdown's online play. Carries no gameplay data — see docs/04-NETWORKING-AND-NETCODE.md.",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.2",
+    "typescript": "~6.0.2",
+    "vitest": "4.1.10"
+  }
+}
