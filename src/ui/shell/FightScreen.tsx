@@ -107,8 +107,9 @@ export function FightScreen({
     <div className="screen">
       <h2>Fight</h2>
       <p className="screen-lead">
-        The fight itself works. What is not wired up yet is your camera driving
-        it, and playing against someone on another device.
+        The fight works, and your camera drives it — calibrate, then throw real
+        punches. What is not wired up yet is playing against someone on another
+        device.
       </p>
 
       <div className="mode-list">
